@@ -28,11 +28,11 @@ if (NOT TARGET mcu-interactive-ui)
         include
     )
 
-    target_link_libraries(mcu-interactive-ui
-        mcu-platform-interface
+    target_link_libraries(mcu-interactive-ui PUBLIC
         mcu-math
         mcu-event-hardware
         mcu-storage-device
+        mcu-platform-interface
     )
 
 endif()

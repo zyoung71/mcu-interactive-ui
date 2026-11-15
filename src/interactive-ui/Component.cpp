@@ -58,7 +58,7 @@ Component::Component(const Component& to_copy)
 
 Component::~Component()
 {
-    mcu_queue_deinit(moving_queue);
+    mcu_queue_deinit(&moving_queue);
 }
 
 void Component::Update(float dt, const Screen* screen)
@@ -70,7 +70,7 @@ void Component::Update(float dt, const Screen* screen)
 
     // no single animation will be found in the same queue twice. if only one animation
     // is in progress, the queue will stay at a size of one until the animation is complete
-    while (mcu_queue_try_pop(moving_queue, &animation))
+    while (mcu_queue_try_pop(&moving_queue, &animation))
     {
         if (!animation.moving)
             continue;
@@ -227,7 +227,7 @@ void Component::Update(float dt, const Screen* screen)
         if (!ani)
             break; // no need to check the other indecies as a nullptr guarantees the rest are as well
         if (ani->moving)
-            mcu_queue_try_push(moving_queue, ani); // if not done, add to queue again. must be done outside the while loop
+            mcu_queue_try_push(&moving_queue, ani); // if not done, add to queue again. must be done outside the while loop
     }
 
     if (forced_visibility && personal_visibility)
@@ -344,10 +344,10 @@ bool Component::Move(MovementAnimation animation, bool reversed, bool enable_cal
 
     MoveRefInc();
     
-    return mcu_queue_try_push(moving_queue, &animation);
+    return mcu_queue_try_push(&moving_queue, &animation);
 }
 
 bool Component::IsMoving() const
 {
-    return !mcu_queue_is_empty(moving_queue);
+    return !mcu_queue_is_empty(&moving_queue);
 }

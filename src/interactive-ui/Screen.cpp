@@ -232,7 +232,7 @@ void Screen::OnScreenDeselect()
 void Screen::ProcessQueuedControls()
 {
     uint64_t control_mask;
-    while (mcu_queue_try_pop(manager->control_queue, &control_mask))
+    while (mcu_queue_try_pop(&manager->control_queue, &control_mask))
     {
         OnControl(control_mask);
     }

@@ -20,7 +20,7 @@ private:
     std::stack<Screen*> screens;
     std::unordered_set<Screen*> screen_set; // stacks cannot be traversed, so there is this. it keeps a record of all screens that have been added
     std::unique_ptr<CursorMixin> cursor;
-    mcu_queue_t* control_queue;
+    mcu_queue_t control_queue;
     Screen* selected_screen;
 
     float last_dt = 0.f;

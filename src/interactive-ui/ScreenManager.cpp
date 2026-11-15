@@ -70,7 +70,7 @@ ScreenManager::ScreenManager(DisplayInterface* const display)
 
 ScreenManager::~ScreenManager()
 {
-    mcu_queue_deinit(control_queue);
+    mcu_queue_deinit(&control_queue);
 }
 
 void ScreenManager::PushScreen(Screen* screen)
@@ -118,15 +118,14 @@ void ScreenManager::EnableCursor(bool enable)
 void ScreenManager::EnableCBF(bool on)
 {
     click_between_frames = on;
-    ControlAction dummy;
-    while (mcu_queue_try_pop(control_queue, &dummy)) {} // empty the queue
+    mcu_queue_reset(&control_queue);
 }
 
 void ScreenManager::QueueControl(uint64_t action_mask)
 {
     if (click_between_frames)
         return selected_screen->OnControl(action_mask);
-    mcu_queue_try_push(control_queue, &action_mask);
+    mcu_queue_try_push(&control_queue, &action_mask);
 }
 
 void ScreenManager::UpdateDeltaTime()
