@@ -105,6 +105,8 @@ public:
     void Update(float dt_override);
     void ForceUpdate();
     void ForceUpdate(float dt_override);
+    void UpdateNoClear();
+    void UpdateNoClear(float dt_override);
     void UpdateIfAnyComponentMoving();
     void UpdateIfCursorActivity();
 

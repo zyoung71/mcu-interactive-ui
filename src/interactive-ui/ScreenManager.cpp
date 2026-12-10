@@ -186,6 +186,34 @@ void ScreenManager::ForceUpdate(float dt_override)
     display->UpdateDisplay();
 }
 
+void ScreenManager::UpdateNoClear()
+{
+    UpdateDeltaTime();
+    cumulative_dt += last_dt;
+    if (cumulative_dt >= refresh_period)
+    {
+        selected_screen->ProcessQueuedControls();
+        selected_screen->Update(cumulative_dt);
+        if (enable_cursor)
+            cursor->GetComponent()->Update(cumulative_dt, selected_screen);
+        display->UpdateDisplay();
+        cumulative_dt -= refresh_period;
+    }
+}
+
+void ScreenManager::UpdateNoClear(float dt_override)
+{
+    cumulative_dt += dt_override;
+    if (cumulative_dt >= refresh_period)
+    {
+        cumulative_dt -= refresh_period;
+        selected_screen->Update(dt_override);
+        if (enable_cursor)
+            cursor->GetComponent()->Update(dt_override, selected_screen);
+        display->UpdateDisplay();
+    }
+}
+
 void ScreenManager::UpdateIfAnyComponentMoving()
 {
     // at least one component globally is moving.

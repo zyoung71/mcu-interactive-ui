@@ -30,6 +30,11 @@ namespace graphics
         {
             return ((red & 0xF8) << 8) | ((green & 0xFC) << 3) | (blue >> 3);
         }
+
+        constexpr static inline uint16_t ToRGB565(RGBA rgba)
+        {
+            return rgba.ToRGB565();
+        }
         
         constexpr static inline RGBA FromABGR(uint32_t abgr)
         {
