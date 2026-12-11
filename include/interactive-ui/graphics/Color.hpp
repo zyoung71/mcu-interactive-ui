@@ -152,9 +152,12 @@ namespace graphics
         RGBA rgba;
         rgba.alpha = 255;
 
+        const float brightness_scaled = brightness * 255.f;
+        const uint8_t brightness_int = (uint8_t)brightness_scaled;
+
         if (saturation <= 0.f)
         {
-            rgba.vrgb = Vec3u8(brightness);
+            rgba.vrgb = Vec3u8(brightness_int);
             return rgba;
         }
 
@@ -165,41 +168,41 @@ namespace graphics
         hh /= 60.f;
         i = (int32_t)hh;
         ff = hh - i;
-        p = brightness * (1.f - saturation);
-        q = brightness * (1.f - (saturation * ff));
-        t = brightness * (1.f - (saturation * (1.f - ff)));
+        p = brightness_scaled * (1.f - saturation);
+        q = brightness_scaled * (1.f - (saturation * ff));
+        t = brightness_scaled * (1.f - (saturation * (1.f - ff)));
 
         switch (i)
         {
             case 0:
-                rgba.red = brightness;
+                rgba.red = brightness_int;
                 rgba.green = t;
                 rgba.blue = p;
                 break;
             case 1:
                 rgba.red = q;
-                rgba.green = brightness;
+                rgba.green = brightness_int;
                 rgba.blue = p;
                 break;
             case 2:
                 rgba.red = p;
-                rgba.green = brightness;
+                rgba.green = brightness_int;
                 rgba.blue = t;
                 break;
 
             case 3:
                 rgba.red = p;
                 rgba.green = q;
-                rgba.blue = brightness;
+                rgba.blue = brightness_int;
                 break;
             case 4:
                 rgba.red = t;
                 rgba.green = p;
-                rgba.blue = brightness;
+                rgba.blue = brightness_int;
                 break;
             case 5:
             default:
-                rgba.red = brightness;
+                rgba.red = brightness_int;
                 rgba.green = p;
                 rgba.blue = q;
                 break;
