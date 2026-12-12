@@ -1,10 +1,15 @@
 #include <pico/stdio.h>
 
 #include <interactive-ui/ScreenManager.hpp>
+#include <interactive-ui/FrameBuffer.hpp>
 #include <interactive-ui/components/TextComponent.hpp>
 #include <interactive-ui/components/FunctionComponent.hpp>
 
-static constexpr Vec2i32 screen_dimensions = Vec2i32(128, 64);
+// mock SSD1306 display
+static constexpr Vec2i32 screen_dimensions_1 = Vec2i32(128, 64);
+
+// mock ST7789 display
+static constexpr Vec2i32 screen_dimensions_2 = Vec2i32(240, 320);
 
 int main()
 {
@@ -13,7 +18,11 @@ int main()
     DisplayInterface* display; // The HAL for the actual display screen is implemented by the user externally.
     ScreenManager manager(display);
 
-    Screen menu(&manager, screen_dimensions);
+    // Optional framebuffers per display. Only use if your screen does not support reading pixels.
+    FrameBuffer<128, 64, 1> s1_fb;
+    FrameBuffer<240, 320, 16> s2_fb;
+
+    Screen menu(&manager, screen_dimensions_1);
 
     TextComponent text1(&manager, Vec2i32{20, 20}, "Hello", nullptr, 1, &menu);
 

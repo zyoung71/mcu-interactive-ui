@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <math/Vec3.hpp>
 #include <math/Vec4.hpp>
 
@@ -42,6 +43,42 @@ namespace graphics
                 (((abgr >> 16) & 0xFF) << 8) |
                 (((abgr >> 8) & 0xFF) << 16) |
                 (((abgr >> 0) & 0xFF) << 24);
+        }
+
+        constexpr inline RGBA& Blend(RGBA other)
+        {
+            if (other.alpha == 255)
+            {
+                rgba = other.rgba;
+                return *this;
+            }
+            else if (other.alpha == 0)
+                return *this;
+            else
+            {
+                red = (other.red * other.alpha + red * (255 - other.alpha)) / 255;
+                green = (other.green * other.alpha + green * (255 - other.alpha)) / 255;
+                blue = (other.blue * other.alpha + blue * (255 - other.alpha)) / 255;
+                alpha = 255;
+                return *this;
+            }
+        }
+
+        constexpr static inline RGBA Blend(RGBA old_p, RGBA new_p)
+        {
+            if (new_p.alpha == 255)
+                return new_p;
+            else if (new_p == 0)
+                return old_p;
+            else
+            {
+                return RGBA(
+                    (new_p.red * new_p.alpha + old_p.red * (255 - new_p.alpha)) / 255,
+                    (new_p.green * new_p.alpha + old_p.green * (255 - new_p.alpha)) / 255,
+                    (new_p.blue * new_p.alpha + old_p.blue * (255 - new_p.alpha)) / 255,
+                    255
+                );
+            }
         }
 
         constexpr inline RGBA() : rgba(0) {}
