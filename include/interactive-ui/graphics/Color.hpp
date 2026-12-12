@@ -36,6 +36,20 @@ namespace graphics
         {
             return rgba.ToRGB565();
         }
+
+        constexpr static inline RGBA FromRGB565(uint16_t rgb565)
+        {
+            uint8_t r5 = (rgb565 >> 11) & 0x1F;
+            uint8_t g6 = (rgb565 >> 5) & 0x3F;
+            uint8_t b5 = rgb565 & 0x1F;
+
+            return RGBA(
+                (r5 << 3) | (r5 >> 2),
+                (g6 << 2) | (g6 >> 4),
+                (b5 << 3) | (b5 >> 2),
+                255
+            );
+        }
         
         constexpr static inline RGBA FromABGR(uint32_t abgr)
         {
