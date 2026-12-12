@@ -8,8 +8,10 @@
 template<uint32_t width, uint32_t height, uint32_t color_space_bits>
 class FrameBuffer
 {
-private:
+public:
     constexpr static size_t buffer_size = (width * height * color_space_bits + 7) / 8;
+
+private:
     uint8_t* buffer;
 
     static_assert(buffer_size < MCU_MEM_SIZE);
@@ -112,5 +114,4 @@ public:
     {
         return color_space_bits;
     }
-
 };
