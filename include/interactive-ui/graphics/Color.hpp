@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 #include <math/Vec3.hpp>
 #include <math/Vec4.hpp>
@@ -139,7 +140,7 @@ namespace graphics
         }
 
         constexpr inline HSV() : v(0.f, 0.f, 0.f) {}
-        constexpr inline HSV(float hue, float saturation, float brightness) : v(std::fmod(hue, 360.f), std::fmod(saturation, 360.f), std::fmod(brightness, 360.f)) {}
+        constexpr inline HSV(float hue, float saturation, float brightness) : v(std::fmod(hue, 360.f), std::clamp(saturation, 0.f, 1.f), std::clamp(brightness, 0.f, 1.f)) {}
         constexpr inline HSV(Vec3f vhsv) : v(vhsv.x, vhsv.y, vhsv.z) {}
 
         constexpr RGBA ToRGB() const;
