@@ -120,9 +120,9 @@ namespace graphics
         
         struct
         {
-            float brightness;
-            float saturation;
             float hue;
+            float saturation;
+            float brightness;
         };
 
         constexpr static inline HSV HSV_unchecked(Vec3f v)
