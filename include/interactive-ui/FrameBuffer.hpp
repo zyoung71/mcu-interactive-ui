@@ -27,12 +27,12 @@ public:
         delete[] buffer;
     }
 
-    uint_bits_t<color_space_bits> GetPixel(Vec2i32 pos)
+    uint_bits_t<color_space_bits> GetPixel(Vec2i32 pos) const
     {
-        GetPixel(pos.x, pos.y);
+        return GetPixel(pos.x, pos.y);
     }
 
-    uint_bits_t<color_space_bits> GetPixel(int32_t x, int32_t y)
+    uint_bits_t<color_space_bits> GetPixel(int32_t x, int32_t y) const
     {
         if (x >= width || x < 0 || y >= height || y < 0)
             return 0;

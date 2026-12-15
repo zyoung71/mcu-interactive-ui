@@ -325,7 +325,7 @@ void TextBoxComponent::Draw(const Screen* screen)
     Vec2i32 ss_pos = screen->ToScreenCoords(origin_position);
 
     if (clear_bg)
-        display->FillRectangle(ss_pos + draw_dimensions.min, draw_dimensions.Size(), colors::CLEAR);
+        display->FillRectangle(ss_pos + draw_dimensions.min, draw_dimensions.Size(), colors::rgb::CLEAR);
 
     display->DrawRectangle(ss_pos + draw_dimensions.min, draw_dimensions.Size(), color); // box
     TextComponent::Draw(screen);

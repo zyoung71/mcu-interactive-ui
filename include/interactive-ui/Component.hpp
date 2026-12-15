@@ -96,6 +96,11 @@ protected:
 
     bool forced_visibility; // master visibility, controlled by screens and managers
     bool personal_visibility; // personal visibility, for hiding and showing on its own
+
+    // draws the component even after a screen clear but before a component update.
+    // this WILL draw the component twice on every update, once before a component update and
+    // once after a component update. useful for things such as changing transparency effects
+    bool redraw;
     
     AABBi32 draw_dimensions; // most of the time this will be treated as a single vector, specifically the max
     Vec2i32 origin_position;
@@ -123,6 +128,8 @@ public:
 
     virtual void SetOriginPosition(const Vec2i32& pos);
     virtual void SetDrawDimensions(const AABBi32& dims);
+
+    void DrawIfInBounds(const Screen* screen);
 
     inline void SetVerticalAlignment(AlignmentVertical align_v)
     {

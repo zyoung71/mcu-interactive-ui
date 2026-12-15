@@ -28,7 +28,7 @@ void Component::MoveRefDec()
 
 Component::Component(ScreenManager* manager, const Vec2i32& position, int32_t z_layer, Screen* initial_screen, bool selectable)
     : origin_position(position), manager(manager), display(manager->GetDisplay()), z_layer(z_layer), color(0xFFFFFFFF),
-    selectable(selectable), forced_visibility(false), personal_visibility(true), cancel_movements_flag(false)
+    selectable(selectable), forced_visibility(false), personal_visibility(true), redraw(false), cancel_movements_flag(false)
 {
     if (initial_screen)
         initial_screen->AddComponent(this);
@@ -47,7 +47,7 @@ Component::Component(ScreenManager* manager, const Vec2f& screen_percentage, int
 Component::Component(const Component& to_copy)
     : origin_position(to_copy.origin_position), manager(to_copy.manager), display(to_copy.display),
     z_layer(to_copy.z_layer), color(to_copy.color), selectable(to_copy.selectable), forced_visibility(to_copy.forced_visibility),
-    personal_visibility(to_copy.personal_visibility), screen_set(to_copy.screen_set), draw_dimensions(to_copy.draw_dimensions),
+    personal_visibility(to_copy.personal_visibility), redraw(to_copy.redraw), screen_set(to_copy.screen_set), draw_dimensions(to_copy.draw_dimensions),
     cancel_movements_flag(to_copy.cancel_movements_flag)
 {
     for (auto s : screen_set)
@@ -230,15 +230,7 @@ void Component::Update(float dt, const Screen* screen)
             mcu_queue_try_push(&moving_queue, ani); // if not done, add to queue again. must be done outside the while loop
     }
 
-    if (forced_visibility && personal_visibility)
-    {
-        AABBi32 check_bounds(origin_position + draw_dimensions.min, origin_position + draw_dimensions.max);
-        // only draw if it falls inside the screen dimensions, and the whole display dimensions
-        if (check_bounds.Intersects(screen->dimensions) && check_bounds.Intersects(display->GetDimensionsAABB()))
-        {
-            Draw(screen); // draw last
-        }
-    }
+    DrawIfInBounds(screen); // draw last
 }
 
 void Component::Align()
@@ -308,6 +300,19 @@ void Component::SetZLayer(int32_t layer)
     z_layer = layer;
     for (auto s : screen_set)
         s->SortComponents();
+}
+
+void Component::DrawIfInBounds(const Screen* screen)
+{
+    if (forced_visibility && personal_visibility)
+    {
+        AABBi32 check_bounds(GetOriginPosition() + GetDrawDimensions().min, GetOriginPosition() + GetDrawDimensions().max);
+        // only draw if it falls inside the screen dimensions, and the whole display dimensions
+        if (check_bounds.Intersects(screen->dimensions) && check_bounds.Intersects(display->GetDimensionsAABB()))
+        {
+            Draw(screen);
+        }
+    }
 }
 
 bool Component::Move(MovementAnimation animation, bool reversed, bool enable_callbacks)

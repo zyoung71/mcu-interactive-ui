@@ -1,4 +1,3 @@
-#include "platform/util/queue.h"
 #include <interactive-ui/Screen.hpp>
 #include <interactive-ui/components/PaddingComponent.hpp>
 #include <interactive-ui/SelectableComponent.hpp>
@@ -242,6 +241,9 @@ void Screen::Update(float dt)
 {   
     for (auto c : components)
     {
+        if (c->redraw)
+            c->DrawIfInBounds(this); // redraw before update
+
         c->Update(dt, this);
     }
 }

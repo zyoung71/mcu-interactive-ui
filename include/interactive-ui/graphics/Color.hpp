@@ -264,27 +264,54 @@ namespace graphics
 
     namespace colors
     {
-        constexpr RGBA CLEAR = 0x00000000;
+        namespace rgb
+        {
+            constexpr RGBA CLEAR = 0xFFFFFF00;
+    
+            constexpr RGBA WHITE = 0xFFFFFFFF;
+            constexpr RGBA BLACK = 0x000000FF;
+            constexpr RGBA GRAY = 0x7F7F7FFF;
+    
+            constexpr RGBA RED = 0xFF0000FF;
+            constexpr RGBA ORANGE = 0xFF7F00FF;
+            constexpr RGBA YELLOW = 0xFFFF00FF;
+            constexpr RGBA LIME = 0x7FFF00FF;
+            constexpr RGBA GREEN = 0x00FF00FF;
+            constexpr RGBA SPRING_GREEN = 0x00FF7FFF;
+            constexpr RGBA CYAN = 0x00FFFFFF;
+            constexpr RGBA AZURE_BLUE = 0x007FFFFF;
+            constexpr RGBA BLUE = 0x0000FFFF;
+            constexpr RGBA INDIGO = 0x7F00FFFF;
+            constexpr RGBA MAGENTA = 0xFF00FFFF;
+            constexpr RGBA HOT_PINK = 0xFF007FFF;
 
-        constexpr RGBA WHITE = 0xFFFFFFFF;
-        constexpr RGBA BLACK = 0xFFFFFF00;
-        constexpr RGBA GRAY = 0x7F7F7FFF;
+            constexpr RGBA LIGHT_YELLOW = 0xFFFF7FFF;
+            constexpr RGBA PINK = 0xFF7FFFFF;
+            constexpr RGBA LIGHT_BLUE = 0x7FFFFFFF;
+        }
 
-        constexpr RGBA RED = 0xFF0000FF;
-        constexpr RGBA ORANGE = 0xFF7F00FF;
-        constexpr RGBA YELLOW = 0xFFFF00FF;
-        constexpr RGBA LIME = 0x7FFF00FF;
-        constexpr RGBA GREEN = 0x00FF00FF;
-        constexpr RGBA SPRING_GREEN = 0x00FF7FFF;
-        constexpr RGBA CYAN = 0x00FFFFFF;
-        constexpr RGBA AZURE_BLUE = 0x007FFFFF;
-        constexpr RGBA BLUE = 0x0000FFFF;
-        constexpr RGBA INDIGO = 0x7F00FFFF;
-        constexpr RGBA MAGENTA = 0xFF00FFFF;
-        constexpr RGBA HOT_PINK = 0xFF007FFF;
+        namespace hsv
+        {
+            constexpr HSV WHITE = HSV(0, 1.f, 1.f);
+            constexpr HSV BLACK = HSV(0, 0.f, 0.f);
+            constexpr HSV GRAY = HSV(0, 0.f, 0.5f);
+            
+            constexpr HSV RED = HSV(0, 1.f, 1.f);
+            constexpr HSV ORANGE = HSV(30, 1.f, 1.f);
+            constexpr HSV YELLOW = HSV(60, 1.f, 1.f);
+            constexpr HSV LIME = HSV(90, 1.f, 1.f);
+            constexpr HSV GREEN = HSV(120, 1.f, 1.f);
+            constexpr HSV SPRING_GREEN = HSV(150, 1.f, 1.f);
+            constexpr HSV CYAN = HSV(180, 1.f, 1.f);
+            constexpr HSV AZURE_BLUE = HSV(210, 1.f, 1.f);
+            constexpr HSV BLUE = HSV(240, 1.f, 1.f);
+            constexpr HSV INDIGO = HSV(270, 1.f, 1.f);
+            constexpr HSV MAGENTA = HSV(300, 1.f, 1.f);
+            constexpr HSV HOT_PINK = HSV(330, 1.f, 1.f);
 
-        constexpr RGBA LIGHT_YELLOW = 0xFFFF7FFF;
-        constexpr RGBA PINK = 0xFF7FFFFF;
-        constexpr RGBA LIGHT_BLUE = 0x7FFFFFFF;
+            constexpr HSV LIGHT_YELLOW = HSV(60, 0.5f, 1.f);
+            constexpr HSV PINK = HSV(300, 0.5f, 1.f);
+            constexpr HSV LIGHT_BLUE = HSV(180, 0.5f, 1.f);
+        }
     }
 }
