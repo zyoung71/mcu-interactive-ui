@@ -292,7 +292,7 @@ namespace graphics
 
         namespace hsv
         {
-            constexpr HSV WHITE = HSV(0, 1.f, 1.f);
+            constexpr HSV WHITE = HSV(0, 0.f, 1.f);
             constexpr HSV BLACK = HSV(0, 0.f, 0.f);
             constexpr HSV GRAY = HSV(0, 0.f, 0.5f);
             
